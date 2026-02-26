@@ -7,7 +7,7 @@ This guide runs the project end-to-end from a clean start.
 - Docker Desktop running
 - Node.js 20+ installed
 - Python 3.9+ installed
-- Ports free: `2181`, `9092`, `27017`, `3001`, `3002`
+- Ports free: `2181`, `9092`, `27017`, `3001`, `3002`, `5173`
 
 ## 2) Open Project
 
@@ -122,6 +122,26 @@ You should see:
 - email-service logs for order confirmation (`order-created`)
 - user-service log: `User orderCount incremented from order-created event`
 
+## 6.5) Run Simple Frontend
+
+In a new terminal:
+
+```bash
+cd frontend
+python -m http.server 5173
+```
+
+Open:
+
+```text
+http://localhost:5173
+```
+
+Use the page to:
+- check both health endpoints
+- create a user
+- create an order (user ID auto-fills after user creation)
+
 ## 7) Run Automated API Smoke Test
 
 ```bash
@@ -138,6 +158,8 @@ Stop containers:
 ```bash
 docker compose down
 ```
+
+If frontend is running in another terminal, stop it with `Ctrl + C`.
 
 Stop + remove DB data (full reset):
 

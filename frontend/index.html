@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Microservices Control Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-a"></div>
+    <div class="bg-shape bg-shape-b"></div>
+
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Express + Kafka + MongoDB</p>
+        <h1>Microservices Control Panel</h1>
+        <p class="subtitle">
+          Create users, create orders, and test service health from one place.
+        </p>
+      </header>
+
+      <section class="card">
+        <h2>API Endpoints</h2>
+        <div class="grid two">
+          <label>
+            User Service URL
+            <input id="userBaseUrl" value="http://localhost:3001" />
+          </label>
+          <label>
+            Order Service URL
+            <input id="orderBaseUrl" value="http://localhost:3002" />
+          </label>
+        </div>
+        <div class="actions">
+          <button id="checkHealthBtn" class="btn btn-secondary">Check Health</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Create User</h2>
+        <form id="createUserForm" class="grid two">
+          <label>
+            Name
+            <input id="userName" required placeholder="Alice" />
+          </label>
+          <label>
+            Email
+            <input id="userEmail" type="email" required placeholder="alice@example.com" />
+          </label>
+          <div class="actions full">
+            <button class="btn" type="submit">Create User</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Create Order</h2>
+        <form id="createOrderForm" class="grid two">
+          <label>
+            User ID
+            <input id="orderUserId" required placeholder="Paste user _id" />
+          </label>
+          <label>
+            Item Name
+            <input id="itemName" required placeholder="Book" />
+          </label>
+          <label>
+            Quantity
+            <input id="itemQuantity" type="number" min="1" value="1" required />
+          </label>
+          <label>
+            Price
+            <input id="itemPrice" type="number" min="0" step="0.01" value="10" required />
+          </label>
+          <div class="actions full">
+            <button class="btn" type="submit">Create Order</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card output-card">
+        <h2>Response</h2>
+        <pre id="output">Ready.</pre>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
